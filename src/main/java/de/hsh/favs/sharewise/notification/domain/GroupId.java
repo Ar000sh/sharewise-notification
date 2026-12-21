@@ -1,0 +1,7 @@
+package de.hsh.favs.sharewise.notification.domain;
+
+import java.util.UUID;
+
+/** Identity of a group; the group service owns the group. */
+public record GroupId(UUID value) {
+}

@@ -6,8 +6,11 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.convert.converter.Converter;
+import org.springframework.security.authentication.AbstractAuthenticationToken;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.security.web.SecurityFilterChain;
 
@@ -26,7 +29,8 @@ class SecurityConfig {
 			+ "\"status\":401,\"code\":\"UNAUTHENTICATED\",\"detail\":\"Missing or invalid token\"}";
 
 	@Bean
-	SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+	SecurityFilterChain securityFilterChain(HttpSecurity http, Converter<Jwt, AbstractAuthenticationToken> caller)
+			throws Exception {
 		AuthenticationEntryPoint unauthenticated = (request, response, refused) -> writeUnauthenticated(response);
 		return http.csrf(csrf -> csrf.disable())
 			.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -38,8 +42,8 @@ class SecurityConfig {
 				.permitAll()
 				.anyRequest()
 				.authenticated())
-			.oauth2ResourceServer(server -> server.authenticationEntryPoint(unauthenticated).jwt(jwt -> {
-			}))
+			.oauth2ResourceServer(server -> server.authenticationEntryPoint(unauthenticated)
+				.jwt(jwt -> jwt.jwtAuthenticationConverter(caller)))
 			.exceptionHandling(exceptions -> exceptions.authenticationEntryPoint(unauthenticated))
 			.build();
 	}
