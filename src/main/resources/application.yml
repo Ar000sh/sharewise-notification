@@ -50,7 +50,10 @@ sharewise:
       - settlement.payment-confirmed
       - settlement.payment-rejected
       - settlement.debt-waived
-      - notification.pinged
+      # nobody sends these before expense, settlement and group are services
+      - expense.rejected
+      - settlement.payment-not-recorded
+      - group.membership-change-refused
 
 management:
   endpoints:
