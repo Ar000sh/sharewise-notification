@@ -1,5 +1,4 @@
 /**
- * The aggregates and their rules, plain Java plus JPA annotations. Empty until the module
- * moves in.
+ * The inbox entry and its types, plain Java plus JPA annotations.
  */
 package de.hsh.favs.sharewise.notification.domain;

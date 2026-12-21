@@ -4,8 +4,8 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 /**
- * The ShareWise notification service. Until the notification module of the modulith is
- * moved in it holds only the set-up of the service template (docs/MOVING.md).
+ * The ShareWise notification service: the inbox of things that happened to a person. It
+ * receives the messages of the other services and publishes none.
  */
 @SpringBootApplication
 public class NotificationApplication {

@@ -8,7 +8,7 @@ The **notification** service of ShareWise. It is one of five services the moduli
 |---|---|
 | Owns | Notification (the inbox) |
 | Publishes | nothing |
-| Consumes | 13 events as today, plus ExpenseRejected, SettlementPaymentNotRecorded and MembershipChangeRefused |
+| Consumes | 17 message types: the 13 events of the modulith's module, `group.member-left`, and `expense.rejected`, `settlement.payment-not-recorded`, `group.membership-change-refused` (nobody sends these three before expense, settlement and group are services) |
 | Port | 8085 (fixed: local, CI, production) |
 | Database | `sharewise_notification`, its own; no other service reads it |
 
@@ -30,7 +30,7 @@ notification no longer asks group for members or names: they travel in the event
 - **Messages only through the library** (`messaging/` in `sharewise`): send with `Outbox` inside the transaction of the data, receive with one `MessageHandler` per type and version in `application`. Never read another service's database.
 - **Gates are not optional.** `git config core.hooksPath .githooks` once per clone; never use `--no-verify`.
 - **Branches** `feature/`, `fix/`, `refactor/`, `chore/`; `main` only by pull request with a green `verify` check, merged with a merge commit. Commits `<type>(<scope>): <subject>`, one concern each, trailer `Co-Authored-By: Claude <model> <noreply@anthropic.com>` naming the model.
-- **A release** of this service is a pull request in `sharewise` that changes its tag in `deploy/app/services.env`; the e2e run there must stay green.
+- **A release** of this service is a pull request in `sharewise` that changes its tag in `deploy/services/services.env`; the e2e run there must stay green.
 - **Keep line endings** (the edit tools, not `sed -i`).
 
 ## Commands
