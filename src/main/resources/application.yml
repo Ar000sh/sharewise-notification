@@ -33,8 +33,27 @@ spring:
 sharewise:
   messaging:
     service: notification
+    # One handler per type in application; the bodies: docs/specs/2026-12-20-microservices-tooling/messages.md of the
+    # sharewise repository.
     consumes:
-      - notification.pinged
+      - group.member-joined
+      - group.member-left
+      - group.member-removed
+      - group.member-promoted
+      - group.invitation-declined
+      - group.closed-for-settlement
+      - group.reopened
+      - group.archived
+      - expense.recorded
+      - expense.corrected
+      - expense.removed
+      - settlement.payment-confirmed
+      - settlement.payment-rejected
+      - settlement.debt-waived
+      # nobody sends these before expense, settlement and group are services
+      - expense.rejected
+      - settlement.payment-not-recorded
+      - group.membership-change-refused
 
 management:
   endpoints:

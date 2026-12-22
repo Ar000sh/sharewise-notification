@@ -1,5 +1,5 @@
 /**
- * The services (one transaction per operation) and the message handlers. The ping example
- * shows how a service sends and receives; delete it when a module moves in.
+ * The inbox service (one transaction per operation) and one message handler per received
+ * type, which decides who hears about the message.
  */
 package de.hsh.favs.sharewise.notification.application;

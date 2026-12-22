@@ -1,5 +1,5 @@
 /**
- * The controllers of the service's HTTP interface (its openapi.yaml). Empty until the
- * module moves in.
+ * The controller of the inbox and the error answers. The contract is
+ * docs/api/openapi.yaml of the sharewise repository.
  */
 package de.hsh.favs.sharewise.notification.web;

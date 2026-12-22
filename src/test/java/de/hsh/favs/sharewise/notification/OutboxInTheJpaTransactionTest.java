@@ -7,8 +7,6 @@ import java.util.Map;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.context.annotation.Import;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.support.TransactionTemplate;
 
@@ -18,8 +16,7 @@ import org.springframework.transaction.support.TransactionTemplate;
  * transaction. If the outbox row were written on a connection of its own, a rolled-back
  * save would still send its message.
  */
-@SpringBootTest
-@Import(Containers.class)
+@ServiceIntegrationTest
 class OutboxInTheJpaTransactionTest {
 
 	@Autowired
