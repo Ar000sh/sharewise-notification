@@ -19,7 +19,8 @@ import org.springframework.jdbc.core.JdbcTemplate;
  */
 public class Messages {
 
-	public static final String OCCURRED_AT = "2027-06-01T10:00:00Z";
+	/** Not the time of the test clock, so an entry stamped with the clock is noticed. */
+	public static final String OCCURRED_AT = "2027-05-31T08:15:00Z";
 
 	private final RabbitTemplate rabbit;
 

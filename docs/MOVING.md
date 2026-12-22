@@ -15,4 +15,4 @@ The full guide with the reasons: `../sharewise/docs/moving/README.md`. This is t
 - [ ] In `sharewise`, one pull request: the modulith side, the module deleted from `backend/`, the tag in `deploy/services/services.env`, the compose entries, the gateway route; the e2e run green.
 - [ ] After that merge: the `production-reset` workflow (app data reset, logins kept).
 
-notification no longer asks group for members or names: they travel in the events (groupName, activeMembers). It has no outbox to relay, only the claim.
+notification no longer asks group for members or names: they travel in the events (groupName, activeMembers). It sends nothing, but the library's relay still runs, so the (empty) `outbox` table stays.

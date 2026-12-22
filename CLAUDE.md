@@ -12,7 +12,7 @@ The **notification** service of ShareWise. It is one of five services the moduli
 | Port | 8085 (fixed: local, CI, production) |
 | Database | `sharewise_notification`, its own; no other service reads it |
 
-notification no longer asks group for members or names: they travel in the events (groupName, activeMembers). It has no outbox to relay, only the claim.
+notification no longer asks group for members or names: they travel in the events (groupName, activeMembers). It sends nothing, but the library's relay still runs, so the (empty) `outbox` table stays.
 
 ## Read first
 1. `../sharewise/docs/moving/README.md`: how a module moves into its service, the rules, the traps. This repository's checklist: `docs/MOVING.md`.
