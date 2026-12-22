@@ -11,8 +11,8 @@ The full guide with the reasons: `../sharewise/docs/moving/README.md`. This is t
 - [x] Every call across the module border replaced (a command and reply, a read copy, or the page asking through the gateway); every event for others sent with `Outbox`; every listener for others' events a `MessageHandler`, its type under `sharewise.messaging.consumes`.
 - [x] A change to this service's HTTP paths (e.g. 202 instead of 201): a pull request to `../sharewise/docs/api/openapi.yaml` first, the gateway's contract for all services.
 - [x] The ping example removed (`PingService`, `PingHandler`, `PingRoundTripTest`, `notification.pinged`).
-- [ ] `./mvnw verify` green, pull request, merged.
-- [ ] In `sharewise`, one pull request: the modulith side, the module deleted from `backend/`, the tag in `deploy/services/services.env`, the compose entries, the gateway route; the e2e run green.
-- [ ] After that merge: the `production-reset` workflow (app data reset, logins kept).
+- [x] `./mvnw verify` green, pull request, merged.
+- [x] In `sharewise`, one pull request: the modulith side, the module deleted from `backend/`, the tag in `deploy/services/services.env`, the compose entries, the gateway route; the e2e run green.
+- [x] After that merge: the `production-reset` workflow (app data reset, logins kept).
 
 notification no longer asks group for members or names: they travel in the events (groupName, activeMembers). It sends nothing, but the library's relay still runs, so the (empty) `outbox` table stays.
